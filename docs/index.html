@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Flipped Video 下载 · iOS 免费安装</title>
+<meta name="description" content="Flipped Video iOS 版免费下载与安装教程，使用 SideStore 自签，无需付费账号。">
+<style>
+  :root{
+    --bg:#0a0e17; --bg2:#111827; --card:#151d2c; --card2:#1b2537;
+    --line:#26324a; --txt:#e8edf6; --sub:#9aa7bd; --brand:#6d5efc; --brand2:#22d3ee;
+    --ok:#34d399; --warn:#fbbf24;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#1c1640 0%,transparent 60%),var(--bg);
+    color:var(--txt);line-height:1.7;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(40px + env(safe-area-inset-bottom));
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{text-align:center;padding:calc(48px + env(safe-area-inset-top)) 20px 26px}
+  .logo{
+    width:92px;height:92px;margin:0 auto 20px;border-radius:24px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    display:flex;align-items:center;justify-content:center;
+    font-size:44px;font-weight:800;color:#fff;
+    box-shadow:0 16px 40px rgba(109,94,252,.45);
+  }
+  h1{font-size:30px;font-weight:800;letter-spacing:-.5px}
+  .tagline{color:var(--sub);font-size:15px;margin-top:8px}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12px;color:var(--sub)}
+  .badge b{color:var(--brand2);font-weight:600}
+
+  /* Download card */
+  .dl-card{
+    background:linear-gradient(160deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:24px;padding:26px 22px;margin-top:10px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+  }
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;padding:17px;border-radius:16px;font-size:17px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,var(--brand),#8b5cf6);
+    box-shadow:0 10px 26px rgba(109,94,252,.4);transition:transform .15s,opacity .15s;
+  }
+  .btn:active{transform:scale(.98);opacity:.9}
+  .btn svg{width:22px;height:22px;fill:#fff}
+  .dl-meta{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+  .qr-box{text-align:center;margin-top:22px;padding-top:22px;border-top:1px dashed var(--line)}
+  .qr-box img{width:150px;height:150px;border-radius:14px;background:#fff;padding:6px}
+  .qr-box p{font-size:12px;color:var(--sub);margin-top:10px}
+
+  /* Sections */
+  section{margin-top:38px}
+  .sec-title{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;margin-bottom:6px}
+  .sec-title .n{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;font-weight:800}
+  .sec-desc{color:var(--sub);font-size:14px;margin-bottom:18px}
+
+  /* Info note */
+  .note{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:14px;padding:14px 16px;font-size:13px;color:#fde68a;margin-bottom:18px}
+  .note b{color:var(--warn)}
+  .tip{background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.2);border-radius:14px;padding:14px 16px;font-size:13px;color:#a5f3fc;margin:18px 0}
+
+  /* Steps */
+  .step{display:flex;gap:14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+  .step .num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--brand2)}
+  .step .body{flex:1}
+  .step h3{font-size:15px;font-weight:700;margin-bottom:4px}
+  .step p{font-size:13px;color:var(--sub)}
+  .step .path{display:inline-block;background:#0d1420;border:1px solid var(--line);border-radius:7px;padding:2px 8px;font-size:12px;color:#c7d2fe;margin:3px 0}
+  .step a.inline{color:var(--brand2);text-decoration:underline;text-underline-offset:2px}
+
+  /* FAQ */
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+  details summary{padding:15px 18px;font-size:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--brand2);font-size:20px;font-weight:400}
+  details[open] summary::after{content:"−"}
+  details .ans{padding:0 18px 16px;font-size:13px;color:var(--sub)}
+
+  /* Divider / footer */
+  .divider{height:1px;background:var(--line);margin:36px 0 26px}
+  footer{text-align:center;font-size:12px;color:#64748b;line-height:1.9}
+  footer a{color:var(--sub);text-decoration:underline}
+  .disc{margin-top:14px;padding:14px;background:var(--card);border-radius:12px;font-size:11px;color:#64748b;text-align:left}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">F</div>
+    <h1>Flipped Video</h1>
+    <p class="tagline">iOS 版 · 免费安装，无需付费账号</p>
+    <div class="badges">
+      <span class="badge">版本 <b>v5</b></span>
+      <span class="badge">大小 <b>2.0 MB</b></span>
+      <span class="badge">支持 <b>iOS 15+</b></span>
+    </div>
+  </header>
+
+  <div class="dl-card">
+    <a class="btn" href="https://github.com/flippedj/fv-download/releases/download/v5-liveback/FlippedVideo.ipa" download>
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+      下载 IPA 安装包
+    </a>
+    <div class="dl-meta">
+      <span>✅ 完全免费</span>
+      <span>✅ 公开直链</span>
+      <span>✅ 无需审核</span>
+    </div>
+    <div class="qr-box">
+      <img src="qr.png" alt="扫码打开本页">
+      <p>用手机相机扫码，在手机上打开本页</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-title"><span class="n">!</span>先看这里</div>
+    <div class="note">
+      <b>iOS 的安全机制：</b>任何 App 装到手机上都需要「签名」。本包是<b>未签名</b>的原始 IPA，
+      直接点下载<b>装不上</b>。需要通过下面的 <b>SideStore</b> 用你自己的 Apple ID 免费签名后安装——
+      全程不花钱，代价是首次设置约 20 分钟，之后每 7 天点一次续签（可设置自动）。
+    </div>
+    <div class="tip">
+      💡 只是想先下载留着？直接点上面的下载按钮即可。想装上用，请按下面教程操作。
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="n">1</span>准备工作</div>
+    <p class="sec-desc">开始前请备齐以下几样：</p>
+    <div class="step"><div class="num">1</div><div class="body"><h3>一台电脑（Windows 或 Mac）</h3><p>Windows 需先去苹果官网安装 iTunes（不要装微软商店版）。</p></div></div>
+    <div class="step"><div class="num">2</div><div class="body"><h3>一根能传数据的数据线</h3><p>首次配置需要用数据线把手机连到电脑。</p></div></div>
+    <div class="step"><div class="num">3</div><div class="body"><h3>一个 Apple ID（建议注册小号）</h3><p>用它来免费签名。建议别用主力账号，避免风险。下载 WireGuard 时可能需要外区 Apple ID。</p></div></div>
+    <div class="step"><div class="num">4</div><div class="body"><h3>iOS 15.0 以上，并开启开发者模式</h3><p><span class="path">设置 → 隐私与安全性 → 开发者模式</span> 打开后按提示重启。iOS 16+ 才支持完整无感续签。</p></div></div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="n">2</span>电脑端：安装 SideStore</div>
+    <p class="sec-desc">SideStore 是免费的手机端签名工具，先借助电脑把它装到手机上。</p>
+    <div class="step"><div class="num">1</div><div class="body"><h3>安装 AltServer</h3><p>去 <a class="inline" href="https://altstore.io/">altstore.io</a> 下载 AltServer 并安装。Win 电脑需先装好 iTunes 和 iCloud。</p></div></div>
+    <div class="step"><div class="num">2</div><div class="body"><h3>下载 SideStore 安装包</h3><p>从 <a class="inline" href="https://github.com/SideStore/SideStore/releases">SideStore 的 GitHub Releases</a> 下载最新的 <b>SideStore.ipa</b> 文件。</p></div></div>
+    <div class="step"><div class="num">3</div><div class="body"><h3>用 AltServer 安装 SideStore</h3><p>手机连电脑并点「信任此电脑」。按住键盘 <b>Shift</b>（Mac 是 ⌥ Option）+ 点 AltServer 图标，选 <b>Sideload IPA</b>，选择刚下载的 SideStore.ipa，输入 Apple ID 账号密码。<b>装好后先不要打开 SideStore。</b></p></div></div>
+    <div class="step"><div class="num">4</div><div class="body"><h3>生成配对文件</h3><p>电脑下载 <a class="inline" href="https://github.com/osy/Jitterbug/releases">Jitterbugpair</a>，解压后在文件夹里打开命令行，运行 <span class="path">jitterbugpair</span>，手机弹窗点信任。生成的 <b>.mobiledevicepairing</b> 文件重命名为 <b>.plist</b>，传到手机的「文件」App 里。</p></div></div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="n">3</span>手机端：配置 SideStore</div>
+    <div class="step"><div class="num">1</div><div class="body"><h3>设置 Anisette 服务地址</h3><p><span class="path">设置 → SideStore → Anisette URL</span> 填入官方地址 <span class="path">https://ani.sidestore.io</span>。（若提示账号被锁，可考虑自建服务）</p></div></div>
+    <div class="step"><div class="num">2</div><div class="body"><h3>安装 WireGuard 并打开 VPN</h3><p>App Store 搜 WireGuard（可能需外区 ID）。从 SideStore Releases 下载 <b>SideStore.conf</b>，用「文件」App 长按共享给 WireGuard 导入，打开开关连接。</p></div></div>
+    <div class="step"><div class="num">3</div><div class="body"><h3>首次打开 SideStore</h3><p>保持 WireGuard 开启，打开 SideStore，允许所有权限，选择刚才的配对文件。到 <span class="path">Settings</span> 登录 Apple ID（弹 invalid code 不用管，再点一次登录即可）。</p></div></div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="n">4</span>安装 Flipped Video</div>
+    <div class="step"><div class="num">1</div><div class="body"><h3>下载并保存 IPA</h3><p>点本页顶部下载按钮，下载完成后在分享菜单里选「保存到文件」。</p></div></div>
+    <div class="step"><div class="num">2</div><div class="body"><h3>在 SideStore 里安装</h3><p>打开 SideStore，进 <span class="path">My Apps</span>，点右上角 <b>+</b>，选择「通过 IPA 文件安装」，选中刚保存的 FlippedVideo.ipa，等待安装完成。</p></div></div>
+    <div class="step"><div class="num">3</div><div class="body"><h3>信任证书并打开</h3><p><span class="path">设置 → 通用 → VPN与设备管理</span> 里信任你的 Apple ID，然后就能正常打开 App 了。</p></div></div>
+    <div class="step"><div class="num">4</div><div class="body"><h3>每 7 天续签</h3><p>连上 Wi-Fi、打开 WireGuard，进 SideStore 点 <b>Refresh All</b> 即可（约 10 秒）。也可用快捷指令设自动续签。</p></div></div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="n">?</span>常见问题</div>
+    <details><summary>点下载后直接装不上 / 提示未信任？</summary><div class="ans">正常。未签名 IPA 不能直接装。必须走 SideStore 用自己 Apple ID 签名，装完还要在「设置 → 通用 → VPN与设备管理」里信任证书。</div></details>
+    <details><summary>安装 SideStore 时提示失败？</summary><div class="ans">务必用 AltServer 装（Shift+点图标 → Sideload IPA），不要用爱思助手、Sideloadly 等其他助手，会报错。Windows 确认已装 iTunes 与 iCloud。</div></details>
+    <details><summary>SideStore 登录报 "invalid code"？</summary><div class="ans">双重验证码输完后提示 invalid code 属正常，不用管，直接再点一次登录通常就能成功。</div></details>
+    <details><summary>刷新时报 "Failed to login / data is not in correct format"？</summary><div class="ans">重装 SideStore 但先别打开，配置好 Anisette 地址、打开 WireGuard VPN 之后再打开。</div></details>
+    <details><summary>提示只能装 3 个 App？</summary><div class="ans">免费个人签名上限 3 个。可用 SideStore 的 MDC 开发者版突破限制，或删除不用的侧载 App 腾出名额。</div></details>
+    <details><summary>续签一定要电脑吗？</summary><div class="ans">不用。SideStore 配合 WireGuard 可全程在手机上续签。想更省事还可配置快捷指令定时自动续签。</div></details>
+  </section>
+
+  <div class="divider"></div>
+  <footer>
+    <p>Flipped Video iOS 版 · v5-liveback</p>
+    <p>安装包 straight from <a href="https://github.com/flippedj/fv-download/releases/tag/v5-liveback">GitHub Release</a></p>
+    <div class="disc">
+      说明：本页面提供的安装包为免费个人签名分发方案，依赖用户自己的 Apple ID，签名有效期 7 天需定期续签。
+      作者不对使用第三方签名工具可能带来的账号风险承担责任，建议签名使用小号。请遵守当地法律法规，仅作个人学习交流使用。
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
