@@ -119,6 +119,11 @@
       <span>✅ 无需电脑</span>
       <span>✅ 无需审核</span>
     </div>
+    <div id="safariWarn" style="display:none;margin-top:16px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:16px;text-align:center">
+      <div style="font-size:14px;font-weight:700;color:#fde68a;margin-bottom:6px">⚠️ 请先在 Safari 中打开本页</div>
+      <div style="font-size:12px;color:#fcd34d;line-height:1.6;margin-bottom:12px">当前浏览器不支持一键安装。点下方按钮复制链接，再到 Safari 地址栏打开即可安装。</div>
+      <button id="copyBtn" onclick="copyLink()" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--brand2);background:transparent;color:var(--brand2);font-size:14px;font-weight:700">复制本页链接</button>
+    </div>
     <div class="qr-box">
       <img src="qr.png" alt="扫码打开本页">
       <p>用手机相机扫码，在手机上打开本页安装</p>
@@ -164,5 +169,43 @@
   </footer>
 
 </div>
+<script>
+  // iOS 上一键安装(itms-services)仅 Safari 支持；微信/QQ/App 内置浏览器会拦截，点了没反应
+  var ua = navigator.userAgent.toLowerCase();
+  var isiOS = /iphone|ipad|ipod/.test(ua);
+  var isSafari = /safari/.test(ua) && !/crios|fxios|chrome|android|微信|wechat|qq\/|抖音|douyin|workbuddy|edgios/.test(ua) && !/(?!.*safari).*mobile/.test(ua);
+  // 更宽松的 Safari 判定：含 Version/ 且含 Safari，且不含常见内嵌标识
+  var cleanSafari = /version\//.test(ua) && /safari/.test(ua) && !/crios|fxios|edgios|chrome|wechat|micro messenger|qq|douyin|workbuddy|alipay|baidu/.test(ua);
+  function needWarn() {
+    if (!isiOS) return false;       // 非 iOS 不提示（电脑上点了本来就没用，但不误导）
+    return !cleanSafari;            // iOS 上不是纯 Safari 就提示
+  }
+  if (needWarn()) {
+    document.getElementById('safariWarn').style.display = 'block';
+    // 拦截主按钮，改为提示而非直接触发（避免用户点了以为坏了）
+    var mainBtn = document.querySelector('a.btn');
+    if (mainBtn) {
+      mainBtn.setAttribute('href', 'javascript:void(0)');
+      mainBtn.addEventListener('click', function(){
+        document.getElementById('safariWarn').scrollIntoView({behavior:'smooth',block:'center'});
+      });
+    }
+  }
+  function copyLink() {
+    var url = 'https://flippedj.github.io/fv-download/';
+    var btn = document.getElementById('copyBtn');
+    function done(){ btn.textContent = '✓ 已复制，去 Safari 打开'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ btn.textContent='链接：'+url; }
+      document.body.removeChild(ta);
+    }
+  }
+</script>
 </body>
 </html>
